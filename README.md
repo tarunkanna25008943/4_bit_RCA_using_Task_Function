@@ -39,11 +39,58 @@ begin
 end
 endmodule
 ```
-Test Bench
+# Test Bench
+
+```
+`timescale 1ns / 1ps
+
+module tb_ripple_carry_adder;
+
+reg [3:0] A, B;
+reg Cin;
+wire [3:0] Sum;
+wire Cout;
+
+ripple_carry_adder uut (
+    .A(A),
+    .B(B),
+    .Cin(Cin),
+    .Sum(Sum),
+    .Cout(Cout)
+);
+
+initial
+begin
+    A = 4'b0000; B = 4'b0000; Cin = 0;
+    #10;
+
+    A = 4'b0101; B = 4'b0011; Cin = 0;
+    #10;
+
+    A = 4'b1111; B = 4'b0001; Cin = 0;
+    #10;
+
+    A = 4'b1010; B = 4'b0101; Cin = 1;
+    #10;
+
+    A = 4'b1111; B = 4'b1111; Cin = 1;
+    #10;
+
+    $finish;
+end
+
+initial
+begin
+    $monitor("A=%b B=%b Cin=%b | Sum=%b Cout=%b",
+              A, B, Cin, Sum, Cout);
+end
+
+endmodule
+```
 
 # Output Waveform
+<img width="1215" height="712" alt="image" src="https://github.com/user-attachments/assets/5b3c21d4-cdb2-41e1-8f14-a2422a1fe3ec" />
 
-------------------------------PASTE THE OUTPUT---------------------------------
 
 # 4 bit Ripple counter using Function
 // 4-bit Ripple Counter using Function 
@@ -61,10 +108,52 @@ always @(posedge clk or posedge rst) begin
 end
 endmodule
 ```
-Test Bench
+# Test Bench
+
+```
+`timescale 1ns / 1ps
+
+module tb_ripple_counter;
+
+reg clk, reset;
+wire [3:0] count;
+
+ripple_counter uut (
+    .clk(clk),
+    .reset(reset),
+    .count(count)
+);
+
+// Clock generation
+always #5 clk = ~clk;
+
+initial
+begin
+    clk = 0;
+    reset = 1;
+
+    #10 reset = 0;
+
+    // Allow counter to run
+    #320;
+
+    $finish;
+end
+
+initial
+begin
+    $monitor("Time=%0t | Reset=%b | Count=%b (%d)",
+              $time, reset, count, count);
+end
+
+endmodule
+```
 
 # Output Waveform
-------------------------------PASTE THE OUTPUT---------------------------------
+<img width="1262" height="712" alt="image" src="https://github.com/user-attachments/assets/cd84e07d-6f68-4a14-9920-e8842aad951c" />
+
+# Conclusion
+In this experiment, a 4-bit-Ripple-counter-using-Function-and-4-bit-Ripple-Adder-using-task was successfully designed and simulated using Verilog HDL.
 
 # Conclusion
 In this experiment, a 4-bit-Ripple-counter-using-Function-and-4-bit-Ripple-Adder-using-task was successfully designed and simulated using Verilog HDL.
